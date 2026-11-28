@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Alder Dental Studio — Austin, TX</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FAF9F6;
+      --surface: #FFFFFF;
+      --sage: #EEF3F1;
+      --accent: #2D6A4F;
+      --ink: #1F2937;
+      --muted: #6B7280;
+      --border: rgba(31, 41, 55, 0.08);
+      --shadow: 0 6px 28px rgba(31, 41, 55, 0.05);
+      --sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Archivo", sans-serif;
+      --mono: "JetBrains Mono", ui-monospace, monospace;
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--ink); font-family: var(--sans); line-height: 1.5; -webkit-font-smoothing: antialiased; }
+    a { color: inherit; text-decoration: none; }
+    .wrap { max-width: 1100px; margin: 0 auto; padding-inline: clamp(20px, 4vw, 48px); }
+    .mono { font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
+
+    header { border-bottom: 1px solid var(--border); height: 64px; display: flex; align-items: center; background: rgba(250, 249, 246, 0.85); backdrop-filter: blur(14px); position: sticky; top: 0; z-index: 20; }
+    .nav-in { width: 100%; display: flex; justify-content: space-between; align-items: center; }
+    .brand { font-weight: 700; font-size: 16px; letter-spacing: -0.02em; }
+    .nav-r { display: flex; gap: 20px; align-items: center; }
+
+    .hero { padding: clamp(56px, 9vw, 108px) 0; display: grid; grid-template-columns: 1.25fr 1fr; gap: 44px; align-items: center; }
+    .pill { display: inline-block; padding: 6px 14px; border-radius: 999px; background: var(--sage); color: var(--accent); font-size: 12px; font-weight: 600; margin-bottom: 16px; }
+    h1 { font-size: clamp(2.4rem, 5vw, 4rem); font-weight: 700; line-height: 1.06; letter-spacing: -0.03em; margin-bottom: 18px; }
+    .lead { font-size: 17px; color: var(--muted); max-width: 38ch; margin-bottom: 28px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 24px; border-radius: 999px; background: var(--accent); color: #FFF; font-size: 14px; font-weight: 600; transition: opacity 0.18s var(--ease); }
+    .btn:hover { opacity: 0.9; }
+
+    .booking-card { background: var(--surface); padding: 28px; border: 1px solid var(--border); border-radius: 24px; box-shadow: var(--shadow); }
+    .booking-card h2 { font-size: 18px; letter-spacing: -0.015em; margin: 8px 0 18px; }
+    .slots { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 18px; }
+    .slot {
+      padding: 12px; border: 1px solid var(--border); border-radius: 999px; background: var(--bg);
+      font-family: var(--mono); font-size: 12px; text-align: center; cursor: pointer;
+      transition: all 0.16s var(--ease);
+    }
+    .slot.selected { background: var(--accent); color: #FFF; border-color: var(--accent); font-weight: 600; }
+    .book-status { font-size: 13px; color: var(--accent); min-height: 20px; margin-top: 12px; font-weight: 500; text-align: center; }
+
+    .services { padding: 32px 0 88px; }
+    .services h2 { font-size: 26px; letter-spacing: -0.025em; margin-bottom: 24px; }
+    .srv-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .srv-card { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 24px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 10px; }
+    .srv-name { font-size: 17px; font-weight: 600; letter-spacing: -0.015em; }
+    .srv-desc { font-size: 14px; color: var(--muted); }
+    .srv-time { margin-top: auto; padding-top: 10px; font-family: var(--mono); font-size: 12px; color: var(--accent); font-weight: 600; }
+
+    footer { padding: 24px 0 36px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+    @media (max-width: 820px) {
+      .hero, .srv-grid { grid-template-columns: 1fr; gap: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav-in">
+      <a href="../index.html" class="brand">Alder Dental</a>
+      <div class="nav-r">
+        <span class="mono">Austin, TX</span>
+        <a href="../index.html" class="mono" style="color:var(--accent);">← Studio</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div>
+        <span class="pill">South Congress · Accepting New Patients</span>
+        <h1>Calm, precise dental care.</h1>
+        <p class="lead">Digital 3D imaging, transparent pricing, and zero waiting room delays in South Austin.</p>
+        <a href="#services" class="btn">Explore Treatments</a>
+      </div>
+
+      <div class="booking-card">
+        <span class="mono">Next Available · Tomorrow</span>
+        <h2>Reserve a 30-min consultation</h2>
+        <div class="slots" id="slots">
+          <button type="button" class="slot">09:30 AM</button>
+          <button type="button" class="slot selected">11:00 AM</button>
+          <button type="button" class="slot">02:15 PM</button>
+          <button type="button" class="slot">04:30 PM</button>
+        </div>
+        <button type="button" class="btn" id="confirmBtn" style="width:100%;">Request Selected Slot</button>
+        <p class="book-status" id="bookStatus"></p>
+      </div>
+    </section>
+
+    <div style="margin-bottom:56px;border-radius:24px;overflow:hidden;border:1px solid var(--border);box-shadow:var(--shadow);aspect-ratio:16/8;">
+      <img src="../assets/dental-hero.jpg" alt="Alder Dental Studio Austin reception" style="width:100%;height:100%;object-fit:cover;display:block;">
+    </div>
+
+    <section class="services" id="services">
+      <h2>Core Treatments</h2>
+      <div class="srv-grid">
+        <div class="srv-card">
+          <span class="mono">01</span>
+          <div class="srv-name">Exam &amp; 3D Scan</div>
+          <div class="srv-desc">Low-radiation digital imaging and a clear, written treatment roadmap.</div>
+          <div class="srv-time">45 MIN · $140</div>
+        </div>
+        <div class="srv-card">
+          <span class="mono">02</span>
+          <div class="srv-name">Minimal-Prep Veneers</div>
+          <div class="srv-desc">Natural shade matching designed around your facial proportions.</div>
+          <div class="srv-time">2 VISITS</div>
+        </div>
+        <div class="srv-card">
+          <span class="mono">03</span>
+          <div class="srv-name">Guided Implants</div>
+          <div class="srv-desc">Computer-guided placement for faster recovery and exact fit.</div>
+          <div class="srv-time">CUSTOM PLAN</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap mono">
+    <span>Alder Dental Studio · Austin</span>
+    <a href="../index.html">Demo by ÖFG Studio</a>
+  </footer>
+
+  <script>
+    const slots = document.querySelectorAll('.slot');
+    const status = document.getElementById('bookStatus');
+    let chosen = '11:00 AM';
+    slots.forEach(s => s.addEventListener('click', () => {
+      slots.forEach(x => x.classList.remove('selected'));
+      s.classList.add('selected');
+      chosen = s.textContent;
+      status.textContent = '';
+    }));
+    document.getElementById('confirmBtn').addEventListener('click', () => {
+      status.textContent = 'Slot held for ' + chosen + ' — SMS confirmation sent.';
+    });
+  </script>
+</body>
+</html>
